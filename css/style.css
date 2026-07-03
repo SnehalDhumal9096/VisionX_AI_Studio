@@ -1,0 +1,345 @@
+/* =====================================================
+   AI IMAGE STUDIO - PREMIUM CSS
+   Developed by Snehal Dhumal
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+html,
+body,
+[class*="css"]{
+    font-family:'Poppins',sans-serif;
+}
+
+.stApp{
+    background:linear-gradient(
+    135deg,
+    #050816,
+    #08111f,
+    #0b1b34,
+    #050816);
+
+    color:white;
+}
+
+/* Hide Streamlit Branding */
+
+header{
+    visibility:hidden;
+}
+
+footer{
+    visibility:hidden;
+}
+
+#MainMenu{
+    visibility:hidden;
+}
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
+.block-container{
+
+    max-width:1250px;
+
+    padding-top:20px;
+
+    padding-bottom:40px;
+
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+section[data-testid="stSidebar"]{
+
+    background:#111827;
+
+    border-right:2px solid #38bdf8;
+
+}
+
+/* Sidebar Text */
+
+section[data-testid="stSidebar"] *{
+
+    color:white !important;
+
+}
+
+/* Sidebar Heading */
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3{
+
+    color:#38bdf8 !important;
+
+}
+
+/* =====================================================
+   FILE UPLOADER
+===================================================== */
+
+[data-testid="stFileUploader"]{
+
+    background:#1e293b;
+
+    border:2px dashed #38bdf8;
+
+    border-radius:18px;
+
+    padding:20px;
+
+}
+
+/* Drop Zone */
+
+[data-testid="stFileUploaderDropzone"]{
+
+    background:#111827 !important;
+
+    border-radius:15px;
+
+}
+
+/* Upload Text */
+
+[data-testid="stFileUploader"] *{
+
+    color:white !important;
+
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.stButton button{
+
+    width:100%;
+
+    background:linear-gradient(
+    90deg,
+    #2563eb,
+    #38bdf8);
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    padding:12px;
+
+    transition:.3s;
+
+}
+
+.stButton button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0px 0px 20px #38bdf8;
+
+}
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.card{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:20px;
+
+    padding:20px;
+
+    transition:.35s;
+
+    margin-top:10px;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0px 0px 25px rgba(56,189,248,.35);
+
+}
+
+/* =====================================================
+   IMAGES
+===================================================== */
+
+img{
+
+    border-radius:18px;
+
+    box-shadow:0px 0px 25px rgba(56,189,248,.35);
+
+}
+
+/* =====================================================
+   METRICS
+===================================================== */
+
+[data-testid="metric-container"]{
+
+    background:#111827;
+
+    border:1px solid #38bdf8;
+
+    border-radius:15px;
+
+    padding:15px;
+
+    box-shadow:0 0 15px rgba(56,189,248,.20);
+
+}
+
+[data-testid="metric-container"] label{
+
+    color:#38bdf8 !important;
+
+    font-weight:bold;
+
+}
+
+[data-testid="metric-container"] div{
+
+    color:white !important;
+
+}
+
+/* =====================================================
+   SELECTBOX
+===================================================== */
+
+div[data-baseweb="select"]{
+
+    background:#1e293b;
+
+    border-radius:10px;
+
+}
+
+/* =====================================================
+   SLIDER
+===================================================== */
+
+.stSlider{
+
+    color:#38bdf8;
+
+}
+
+/* =====================================================
+   SUCCESS MESSAGE
+===================================================== */
+
+[data-testid="stAlert"]{
+
+    border-radius:15px;
+
+}
+
+/* =====================================================
+   HORIZONTAL LINE
+===================================================== */
+
+hr{
+
+    border:1px solid #38bdf8;
+
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111827;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#38bdf8;
+
+    border-radius:20px;
+
+}
+
+/* =====================================================
+   TEXT
+===================================================== */
+
+h1,h2,h3{
+
+    color:white;
+
+}
+
+p{
+
+    color:#d1d5db;
+
+}
+
+/* =====================================================
+   DOWNLOAD BUTTON
+===================================================== */
+
+.stDownloadButton button{
+
+    width:100%;
+
+    background:linear-gradient(
+    90deg,
+    #22c55e,
+    #14b8a6);
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+}
+
+.stDownloadButton button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0px 0px 20px #22c55e;
+
+}
