@@ -11,335 +11,278 @@
 
 html,
 body,
-[class*="css"]{
-    font-family:'Poppins',sans-serif;
+[class*="css"] {
+    font-family: 'Poppins', sans-serif;
 }
 
-.stApp{
-    background:linear-gradient(
-    135deg,
-    #050816,
-    #08111f,
-    #0b1b34,
-    #050816);
-
-    color:white;
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #050816,
+        #08111f,
+        #0b1b34,
+        #050816
+    );
+    color: #f8fafc;
 }
 
 /* Hide Streamlit Branding */
-
-header{
-    visibility:hidden;
+header {
+    visibility: hidden;
 }
 
-footer{
-    visibility:hidden;
+footer {
+    visibility: hidden;
 }
 
-#MainMenu{
-    visibility:hidden;
+#MainMenu {
+    visibility: hidden;
 }
 
 /* =====================================================
    MAIN CONTAINER
 ===================================================== */
 
-.block-container{
-
-    max-width:1250px;
-
-    padding-top:20px;
-
-    padding-bottom:40px;
-
+.block-container {
+    max-width: 1250px;
+    padding-top: 20px;
+    padding-bottom: 40px;
 }
 
 /* =====================================================
    SIDEBAR
 ===================================================== */
 
-section[data-testid="stSidebar"]{
-
-    background:#111827;
-
-    border-right:2px solid #38bdf8;
-
+section[data-testid="stSidebar"] {
+    background: #111827;
+    border-right: 2px solid #38bdf8;
 }
 
-/* Sidebar Text */
-
-section[data-testid="stSidebar"] *{
-
-    color:white !important;
-
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] span {
+    color: #f8fafc !important;
 }
-
-/* Sidebar Heading */
 
 section[data-testid="stSidebar"] h1,
 section[data-testid="stSidebar"] h2,
-section[data-testid="stSidebar"] h3{
-
-    color:#38bdf8 !important;
-
+section[data-testid="stSidebar"] h3 {
+    color: #38bdf8 !important;
 }
 
 /* =====================================================
-   FILE UPLOADER
+   FILE UPLOADER (FIXED DARK BOX & BUTTON)
 ===================================================== */
 
-[data-testid="stFileUploader"]{
-
-    background:#1e293b;
-
-    border:2px dashed #38bdf8;
-
-    border-radius:18px;
-
-    padding:20px;
-
+[data-testid="stFileUploader"] {
+    background: #1e293b !important;
+    border: 2px dashed #38bdf8;
+    border-radius: 18px;
+    padding: 20px;
 }
 
-/* Drop Zone */
-
-[data-testid="stFileUploaderDropzone"]{
-
-    background:#111827 !important;
-
-    border-radius:15px;
-
+[data-testid="stFileUploaderDropzone"] {
+    background: #111827 !important;
+    border-radius: 15px;
+    color: #f8fafc !important;
 }
 
-/* Upload Text */
+[data-testid="stFileUploaderDropzone"] button {
+    background: #1e293b !important;
+    color: #38bdf8 !important;
+    border: 1px solid #38bdf8 !important;
+    border-radius: 10px !important;
+}
 
-[data-testid="stFileUploader"] *{
+[data-testid="stFileUploaderFile"] {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-radius: 10px;
+    padding: 6px 10px;
+}
 
-    color:white !important;
+/* =====================================================
+   SELECTBOX & DROPDOWN OPTIONS (FIXED WHITE BOX)
+===================================================== */
 
+div[data-baseweb="select"] > div {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+    border: 1px solid #38bdf8 !important;
+    border-radius: 10px !important;
+}
+
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] div,
+div[data-baseweb="select"] svg {
+    color: #f8fafc !important;
+    fill: #f8fafc !important;
+}
+
+/* Dropdown menu list when clicked */
+ul[role="listbox"],
+div[data-baseweb="popover"] > div {
+    background-color: #111827 !important;
+    border: 1px solid #38bdf8 !important;
+}
+
+ul[role="listbox"] li {
+    color: #f8fafc !important;
+    background-color: #111827 !important;
+}
+
+ul[role="listbox"] li:hover {
+    background-color: #1e293b !important;
+    color: #38bdf8 !important;
+}
+
+/* =====================================================
+   ALERTS / TOP BANNER / SUCCESS MESSAGE (FIXED WHITE BOX)
+===================================================== */
+
+div[data-testid="stAlert"],
+div[data-testid="stNotification"] {
+    background-color: #162032 !important;
+    color: #f8fafc !important;
+    border: 1px solid #38bdf8 !important;
+    border-radius: 15px !important;
+}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] div {
+    color: #f8fafc !important;
 }
 
 /* =====================================================
    BUTTONS
 ===================================================== */
 
-.stButton button{
-
-    width:100%;
-
-    background:linear-gradient(
-    90deg,
-    #2563eb,
-    #38bdf8);
-
-    color:white;
-
-    border:none;
-
-    border-radius:12px;
-
-    font-size:16px;
-
-    font-weight:600;
-
-    padding:12px;
-
-    transition:.3s;
-
+.stButton button {
+    width: 100%;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    color: white !important;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px;
+    transition: .3s;
 }
 
-.stButton button:hover{
-
-    transform:translateY(-4px);
-
-    box-shadow:0px 0px 20px #38bdf8;
-
+.stButton button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 0px 20px #38bdf8;
 }
 
 /* =====================================================
    CARDS
 ===================================================== */
 
-.card{
-
-    background:rgba(255,255,255,.05);
-
-    backdrop-filter:blur(15px);
-
-    border:1px solid rgba(255,255,255,.12);
-
-    border-radius:20px;
-
-    padding:20px;
-
-    transition:.35s;
-
-    margin-top:10px;
-
+.card {
+    background: rgba(255, 255, 255, .05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 20px;
+    padding: 20px;
+    transition: .35s;
+    margin-top: 10px;
 }
 
-.card:hover{
-
-    transform:translateY(-8px);
-
-    box-shadow:0px 0px 25px rgba(56,189,248,.35);
-
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0px 0px 25px rgba(56, 189, 248, .35);
 }
 
 /* =====================================================
    IMAGES
 ===================================================== */
 
-img{
-
-    border-radius:18px;
-
-    box-shadow:0px 0px 25px rgba(56,189,248,.35);
-
+img {
+    border-radius: 18px;
+    box-shadow: 0px 0px 25px rgba(56, 189, 248, .35);
 }
 
 /* =====================================================
    METRICS
 ===================================================== */
 
-[data-testid="metric-container"]{
-
-    background:#111827;
-
-    border:1px solid #38bdf8;
-
-    border-radius:15px;
-
-    padding:15px;
-
-    box-shadow:0 0 15px rgba(56,189,248,.20);
-
+[data-testid="metric-container"] {
+    background: #111827;
+    border: 1px solid #38bdf8;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 0 15px rgba(56, 189, 248, .20);
 }
 
-[data-testid="metric-container"] label{
-
-    color:#38bdf8 !important;
-
-    font-weight:bold;
-
+[data-testid="metric-container"] label {
+    color: #38bdf8 !important;
+    font-weight: bold;
 }
 
-[data-testid="metric-container"] div{
-
-    color:white !important;
-
-}
-
-/* =====================================================
-   SELECTBOX
-===================================================== */
-
-div[data-baseweb="select"]{
-
-    background:#1e293b;
-
-    border-radius:10px;
-
+[data-testid="metric-container"] div {
+    color: white !important;
 }
 
 /* =====================================================
    SLIDER
 ===================================================== */
 
-.stSlider{
-
-    color:#38bdf8;
-
-}
-
-/* =====================================================
-   SUCCESS MESSAGE
-===================================================== */
-
-[data-testid="stAlert"]{
-
-    border-radius:15px;
-
+.stSlider {
+    color: #38bdf8;
 }
 
 /* =====================================================
    HORIZONTAL LINE
 ===================================================== */
 
-hr{
-
-    border:1px solid #38bdf8;
-
+hr {
+    border: 1px solid #38bdf8;
 }
 
 /* =====================================================
    SCROLLBAR
 ===================================================== */
 
-::-webkit-scrollbar{
-
-    width:10px;
-
+::-webkit-scrollbar {
+    width: 10px;
 }
 
-::-webkit-scrollbar-track{
-
-    background:#111827;
-
+::-webkit-scrollbar-track {
+    background: #111827;
 }
 
-::-webkit-scrollbar-thumb{
-
-    background:#38bdf8;
-
-    border-radius:20px;
-
+::-webkit-scrollbar-thumb {
+    background: #38bdf8;
+    border-radius: 20px;
 }
 
 /* =====================================================
    TEXT
 ===================================================== */
 
-h1,h2,h3{
-
-    color:white;
-
+h1, h2, h3 {
+    color: white;
 }
 
-p{
-
-    color:#d1d5db;
-
+p {
+    color: #d1d5db;
 }
 
 /* =====================================================
    DOWNLOAD BUTTON
 ===================================================== */
 
-.stDownloadButton button{
-
-    width:100%;
-
-    background:linear-gradient(
-    90deg,
-    #22c55e,
-    #14b8a6);
-
-    color:white;
-
-    border:none;
-
-    border-radius:12px;
-
-    font-size:16px;
-
-    font-weight:600;
-
+.stDownloadButton button {
+    width: 100%;
+    background: linear-gradient(90deg, #22c55e, #14b8a6);
+    color: white !important;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
 }
 
-.stDownloadButton button:hover{
-
-    transform:translateY(-4px);
-
-    box-shadow:0px 0px 20px #22c55e;
-
+.stDownloadButton button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 0px 20px #22c55e;
 }
