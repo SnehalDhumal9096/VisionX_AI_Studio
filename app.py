@@ -29,7 +29,6 @@ load_css()
 
 st.markdown("""
 <style>
-/* Restore top-left sidebar toggle arrow (>) while keeping header transparent */
 header[data-testid="stHeader"] {
     visibility: visible !important;
     background: transparent !important;
@@ -47,8 +46,6 @@ button[data-testid="stBaseButton-headerNoPadding"] {
     border: 1px solid #38bdf8 !important;
     border-radius: 8px !important;
 }
-
-/* Fix ALL st.info & st.success boxes (top banner, sidebar alert, report cards, bottom alert) */
 div[role="alert"],
 div[data-testid="stAlert"],
 div[data-testid="stAlertContainer"],
@@ -65,8 +62,6 @@ div[data-testid="stAlert"] p,
 div[data-testid="stAlert"] div {
     color: #f8fafc !important;
 }
-
-/* Fix Choose Operation dropdown & options list */
 div[data-baseweb="select"] > div {
     background-color: #1e293b !important;
     color: #f8fafc !important;
@@ -92,8 +87,6 @@ ul[role="listbox"] li:hover {
     background-color: #1e293b !important;
     color: #38bdf8 !important;
 }
-
-/* Fix File Uploader button & uploaded filename pill */
 [data-testid="stFileUploaderDropzone"] button {
     background: #1e293b !important;
     color: #38bdf8 !important;
@@ -112,9 +105,7 @@ ul[role="listbox"] li:hover {
 # ----------------------------------------------------
 # TOP BANNER & TITLE
 # ----------------------------------------------------
-st.info(
-    "🚀 Upload your image, apply AI-powered filters, analyze results, and download instantly."
-)
+st.info("🚀 Upload your image, apply AI-powered filters, analyze results, and download instantly.")
 
 st.title("🖼️ Professional Image Processing & Analysis Platform")
 
@@ -126,12 +117,8 @@ st.markdown("""
     -webkit-text-fill-color:transparent;">
         🤖 AI IMAGE STUDIO
     </h1>
-    <h3 style="color:white;">
-        Professional Image Processing Toolkit
-    </h3>
-    <p style="color:#cbd5e1;font-size:18px;">
-        Upload • Enhance • Transform • Download
-    </p>
+    <h3 style="color:white;">Professional Image Processing Toolkit</h3>
+    <p style="color:#cbd5e1;font-size:18px;">Upload • Enhance • Transform • Download</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -189,9 +176,7 @@ st.sidebar.markdown("---")
 st.sidebar.markdown("""
 <div style="text-align:center;padding:10px;">
     <h2 style="color:#38bdf8;">AI IMAGE STUDIO</h2>
-    <p style="color:#cbd5e1;">
-        Professional Image Processing Toolkit
-    </p>
+    <p style="color:#cbd5e1;">Professional Image Processing Toolkit</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -347,75 +332,3 @@ with right:
 
 st.markdown("---")
 
-# ----------------------------------------------------
-# AI ANALYSIS REPORT
-# ----------------------------------------------------
-st.subheader("🤖 AI Analysis Report")
-
-r_col1, r_col2 = st.columns(2)
-
-with r_col1:
-    st.info(f"""
-📏 **Width:** {width}px
-
-📐 **Height:** {height}px
-
-🎨 **Channels:** {channels}
-
-🖼 **Resolution:** {width} × {height}
-""")
-
-with r_col2:
-    brightness_val = np.mean(image_array)
-    if brightness_val < 80:
-        level = "Dark"
-    elif brightness_val < 170:
-        level = "Medium"
-    else:
-        level = "Bright"
-
-    st.success(f"""
-🌞 **Brightness:** {level}
-
-💾 **Format:** PNG / JPG
-
-⚡ **Status:** Successfully Processed
-
-🤖 **AI Ready:** Yes
-""")
-
-# ----------------------------------------------------
-# DOWNLOAD BUTTON
-# ----------------------------------------------------
-st.markdown("---")
-st.subheader("📥 Export Your Image")
-st.write("Download the processed image in high quality.")
-
-if len(processed_image.shape) == 2:
-    save_image = Image.fromarray(processed_image)
-else:
-    save_image = Image.fromarray(processed_image.astype(np.uint8))
-
-buffer = BytesIO()
-save_image.save(buffer, format="PNG")
-
-st.download_button(
-    label="⬇ Download Image",
-    data=buffer.getvalue(),
-    file_name="processed_image.png",
-    mime="image/png"
-)
-
-st.success("✅ Image processed successfully!")
-
-st.markdown("---")
-st.markdown("""
-<div style="text-align:center;padding:20px;">
-    <h3 style="color:#38bdf8;">🤖 AI Image Studio</h3>
-    <p>Developed by <b>Snehal Dhumal</b></p>
-    <p style="color:gray;">Built with ❤️ using Streamlit, OpenCV, NumPy & Pillow</p>
-</div>
-""", unsafe_allow_html=True)
-
-    st.markdown('<div class="card">', unsafe_allow_html=True)
-    st.subheader("✨ Processed Image")
