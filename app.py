@@ -332,3 +332,74 @@ with right:
 
 st.markdown("---")
 
+# ----------------------------------------------------
+# AI ANALYSIS REPORT
+# ----------------------------------------------------
+st.subheader("🤖 AI Analysis Report")
+
+r_col1, r_col2 = st.columns(2)
+
+with r_col1:
+    st.info(f"""
+📏 **Width:** {width}px
+
+📐 **Height:** {height}px
+
+🎨 **Channels:** {channels}
+
+🖼 **Resolution:** {width} × {height}
+""")
+
+with r_col2:
+    brightness_val = np.mean(image_array)
+    if brightness_val < 80:
+        level = "Dark"
+    elif brightness_val < 170:
+        level = "Medium"
+    else:
+        level = "Bright"
+
+    st.success(f"""
+🌞 **Brightness:** {level}
+
+💾 **Format:** PNG / JPG
+
+⚡ **Status:** Successfully Processed
+
+🤖 **AI Ready:** Yes
+""")
+
+# ----------------------------------------------------
+# DOWNLOAD BUTTON
+# ----------------------------------------------------
+st.markdown("---")
+st.subheader("📥 Export Your Image")
+st.write("Download the processed image in high quality.")
+
+if len(processed_image.shape) == 2:
+    save_image = Image.fromarray(processed_image)
+else:
+    save_image = Image.fromarray(processed_image.astype(np.uint8))
+
+buffer = BytesIO()
+save_image.save(buffer, format="PNG")
+
+st.download_button(
+    label="⬇ Download Image",
+    data=buffer.getvalue(),
+    file_name="processed_image.png",
+    mime="image/png"
+)
+
+st.success("✅ Image processed successfully!")
+
+st.markdown("---")
+st.markdown("""
+<div style="text-align:center;padding:20px;">
+    <h3 style="color:#38bdf8;">🤖 AI Image Studio</h3>
+    <p>Developed by <b>Snehal Dhumal</b></p>
+    <p style="color:gray;">Built with ❤️ using Streamlit, OpenCV, NumPy & Pillow</p>
+</div>
+""", unsafe_allow_html=True)
+
+
