@@ -3,7 +3,7 @@
    Developed by Snehal Dhumal
 ===================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://googleapis.com');
 
 /* =====================================================
    GLOBAL
@@ -26,17 +26,26 @@ body,
     color: #f8fafc;
 }
 
-/* Hide Streamlit Branding */
-header {
-    visibility: hidden;
+/* Make top header transparent instead of hidden so the sidebar toggle (>) stays visible */
+header[data-testid="stHeader"] {
+    background: transparent !important;
 }
 
+/* Hide only the deploy button & right toolbar menu */
+div[data-testid="stToolbar"],
+#MainMenu,
 footer {
     visibility: hidden;
 }
 
-#MainMenu {
-    visibility: hidden;
+/* Keep sidebar expand/collapse arrow visible and bright */
+button[data-testid="stExpandSidebarButton"],
+button[data-testid="stBaseButton-headerNoPadding"] {
+    visibility: visible !important;
+    color: #38bdf8 !important;
+    background-color: #111827 !important;
+    border: 1px solid #38bdf8 !important;
+    border-radius: 8px !important;
 }
 
 /* =====================================================
@@ -71,7 +80,7 @@ section[data-testid="stSidebar"] h3 {
 }
 
 /* =====================================================
-   FILE UPLOADER (FIXED DARK BOX & BUTTON)
+   FILE UPLOADER
 ===================================================== */
 
 [data-testid="stFileUploader"] {
@@ -94,15 +103,16 @@ section[data-testid="stSidebar"] h3 {
     border-radius: 10px !important;
 }
 
-[data-testid="stFileUploaderFile"] {
+/* Uploaded file pill */
+[data-testid="stFileUploaderFile"],
+[data-testid="stFileUploaderFileName"] {
     background: #1e293b !important;
     color: #f8fafc !important;
     border-radius: 10px;
-    padding: 6px 10px;
 }
 
 /* =====================================================
-   SELECTBOX & DROPDOWN OPTIONS (FIXED WHITE BOX)
+   SELECTBOX & DROPDOWN OPTIONS
 ===================================================== */
 
 div[data-baseweb="select"] > div {
@@ -119,7 +129,6 @@ div[data-baseweb="select"] svg {
     fill: #f8fafc !important;
 }
 
-/* Dropdown menu list when clicked */
 ul[role="listbox"],
 div[data-baseweb="popover"] > div {
     background-color: #111827 !important;
@@ -137,10 +146,12 @@ ul[role="listbox"] li:hover {
 }
 
 /* =====================================================
-   ALERTS / TOP BANNER / SUCCESS MESSAGE (FIXED WHITE BOX)
+   ALL ALERTS / INFO / SUCCESS BOXES (NEW STREAMLIT SELECTORS)
 ===================================================== */
 
+div[role="alert"],
 div[data-testid="stAlert"],
+div[data-testid="stAlertContainer"],
 div[data-testid="stNotification"] {
     background-color: #162032 !important;
     color: #f8fafc !important;
@@ -148,8 +159,10 @@ div[data-testid="stNotification"] {
     border-radius: 15px !important;
 }
 
-div[data-testid="stAlert"] p,
-div[data-testid="stAlert"] div {
+div[role="alert"] *,
+div[data-testid="stAlert"] *,
+div[data-testid="stAlertContainer"] *,
+div[data-testid="stNotification"] * {
     color: #f8fafc !important;
 }
 
